@@ -55,6 +55,20 @@ def test_max_value(screen: Screen):
     screen.should_contain_input('10')
 
 
+def test_clearing_a_formatted_number_leaves_the_field_empty(screen: Screen):
+    @ui.page('/')
+    def page():
+        number = ui.number('Number', format='%.2f', value=1.5)
+        ui.button('Clear', on_click=lambda: setattr(number, 'value', ''))
+
+    screen.open('/')
+    screen.should_contain_input('1.50')
+
+    screen.click('Clear')
+    element = screen.selenium.find_element(By.XPATH, '//*[@aria-label="Number"]')
+    assert element.get_attribute('value') == ''
+
+
 def test_clearable_number(screen: Screen):
     @ui.page('/')
     def page():

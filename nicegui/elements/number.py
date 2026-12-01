@@ -158,7 +158,7 @@ class Number(LabelElement, ValidationElement[float | None], DisableableElement):
                 return str(int(value))  # preserve integer representation
             return str(value)
         if value == '':
-            return 0
+            return None
         return self.format % float(value)
 
     def _render_markdown(self) -> str:
